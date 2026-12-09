@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4年生チーム（Cチーム）今後の運営体制・運用整理資料</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f3d68;
+      --primary-light: #e8f1fa;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --border: #cbd5e1;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Language switching logic */
+    body.lang-ja .en {
+      display: none !important;
+    }
+    body.lang-en .ja {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.doc-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d5b96 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 61, 104, 0.14);
+    }
+
+    .doc-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header.doc-header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+
+    header.doc-header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-tool:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-lang {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-lang:hover {
+      background: #1d5b96;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+
+    section.card h3 {
+      margin: 20px 0 10px;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .note-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--muted);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: #334155;
+      margin-top: 12px;
+    }
+
+    .warn-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: #451a03;
+      margin-top: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 740px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    td.center, th.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfd;
+    }
+
+    .badge-main {
+      display: inline-block;
+      background: #0f3d68;
+      color: #fff;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .badge-sub {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .badge-check {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .sub-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    a {
+      color: #1d5b96;
+      word-break: break-all;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      section.card, header.doc-header {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="container">
+    <div class="toolbar">
+      <button type="button" class="btn-tool btn-lang" id="langToggleBtn" onclick="toggleLanguage()">
+        <span class="ja">English (英語表示)</span>
+        <span class="en">日本語 (Japanese)</span>
+      </button>
+      <button type="button" class="btn-tool" onclick="window.print()">
+        <span class="ja">印刷 / PDF保存</span>
+        <span class="en">Print / Save as PDF</span>
+      </button>
+    </div>
+
+    <header class="doc-header">
+      <span class="doc-tag">
+        <span class="ja">運営体制・運用整理資料</span>
+        <span class="en">Management Structure &amp; Operations Proposal</span>
+      </span>
+      <h1>
+        <span class="ja">4年生チーム（Cチーム）今後の運営体制・運用整理案</span>
+        <span class="en">4th Grade Team (C Team) Future Management Structure &amp; Operational Plan</span>
+      </h1>
+      <p>
+        <span class="ja">現状の課題整理／監督タスク分担表／スケジュールWebツール運用ルール／ツインズ合同・単独案の統合まとめ</span>
+        <span class="en">Current Issues / Manager Task Allocation / Practice Schedule Web Tool Rules / Joint vs. Standalone Team Options</span>
+      </p>
+    </header>
+
+    <!-- 1. 現状の課題 / Current Issues -->
+    <section class="card">
+      <h2>
+        <span class="ja">1. 現状の課題と背景</span>
+        <span class="en">1. Current Issues &amp; Background</span>
+      </h2>
+      <p>
+        <span class="ja">残り2年間を見据え、今後のチーム強化・運営改善に向けて保護者と現監督による話し合いが予定されている。現状の課題を以下の通り整理した。</span>
+        <span class="en">Looking ahead to the remaining two years, a meeting between parents and the current Manager (Kantoku) is scheduled to discuss team development and operational improvements. The current issues are summarized below:</span>
+      </p>
+      <ul>
+        <li>
+          <span class="ja"><strong>指導・計画面：</strong>年間・月間の目標設定や計画的なスケジュール管理が機能しておらず、練習メニューが行き当たりばったりで成果につながりにくい。また、技術指導面でも子どもたちからの信頼や野球経験者からの評価が十分ではない。</span>
+          <span class="en"><strong>Coaching &amp; Planning:</strong> Annual and monthly goal-setting as well as structured schedule management are not functioning effectively, resulting in ad-hoc practice menus that fail to produce results. Additionally, technical coaching lacks sufficient trust from the players and recognition from experienced baseball parents/coaches.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>連絡・意思決定面：</strong>保護者へのレスポンスが遅いほか、周囲の助言を受け入れないワンマンな傾向が見られる。</span>
+          <span class="en"><strong>Communication &amp; Decision-Making:</strong> Responses to parents are slow, and there is a tendency toward top-down, unilateral decision-making without incorporating feedback from others.</span>
+        </li>
+      </ul>
+      <div class="note-box">
+        <span class="ja">
+          <strong>基本スタンス（監督を排除せず適材適所で分業）：</strong><br>
+          現監督は年齢も若く、多岐にわたる業務や中長期的な計画立案を一人でこなすことが得意ではないなりに尽力している側面もある。また、監督の息子も選手として所属しているため、監督を排除する形は避け、立場を残したうえで「適性のある人物が実務を担う」現実的な分業体制を目指す。
+        </span>
+        <span class="en">
+          <strong>Core Stance (Role Division Without Excluding the Manager):</strong><br>
+          The current Manager is still young and has been doing his best despite not being naturally suited to handling a wide range of tasks and mid-to-long-term planning alone. Furthermore, since his son is also a player on the team, we want to avoid ousting him. Instead, we aim for a realistic division of labor that keeps his title intact while assigning practical operations to those best suited for each role.
+        </span>
+      </div>
+    </section>
+
+    <!-- 2. 体制変更とタスク分担 / Proposed Structure & Task Allocation -->
+    <section class="card">
+      <h2>
+        <span class="ja">2. 体制変更案と監督タスク分担表</span>
+        <span class="en">2. Proposed Management Structure &amp; Manager Task Allocation</span>
+      </h2>
+      <p>
+        <span class="ja">監督の「対外窓口・最終決定権」としての役割は残しつつ、チーム目標・年間計画の策定や現場の指導・練習運営をヘッドコーチおよび適性のあるコーチ陣へ、連絡・事務を保護者代表や担当へ分散する。また、全体のスーパーバイザーとしてAチーム森監督に助言を仰ぐ体制とする。</span>
+        <span class="en">While retaining the Manager's role as external representative and final decision-maker, team goal-setting, annual planning, and on-field practice management will be delegated to the Head Coach role and qualified coaches, while communications and administrative tasks will be shifted to the Parent Representative and designated staff. Additionally, A-Team Manager Mori will serve as overall Supervisor to provide guidance.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="ja"><strong>年間目標・月間目標の策定とPDCA運用（追加役割）：</strong>チーム年間目標を監督・ヘッドコーチで決定し、そこから逆算した月間目標・年間スケジュールを策定する。計画倒れにならぬよう、適性のあるコーチ陣が中心となって都度PDCA（計画・実行・評価・改善）を回していく。</span>
+          <span class="en"><strong>Annual/Monthly Goal Setting &amp; PDCA Cycle (Added Role):</strong> The Manager and Head Coach(es) will establish the team's annual goal, from which monthly goals and an annual schedule will be mapped out. Qualified coaches will take the lead in running continuous PDCA (Plan-Do-Check-Act) cycles so plans stay actionable.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>ヘッドコーチの新設（固定制とせず柔軟に運用）：</strong>特定の1名に固定せず、技術力・指導力のあるコーチ陣が連携して目標管理や練習メニューの考案・進行を行う。</span>
+          <span class="en"><strong>Flexible Head Coach Role (Non-Fixed):</strong> Rather than permanently assigning one individual, skilled and experienced coaches will collaborate flexibly to manage goals, design practice menus, and run practices.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>練習メニューの協議体制：</strong><strong>野口C・中谷C・星野C・ビリーC</strong>を中心に協議し、月間目標と連動した一貫性のあるメニューを作成する。</span>
+          <span class="en"><strong>Practice Menu Planning Committee:</strong> <strong>Coach Noguchi, Coach Nakatani, Coach Hoshino, and Coach Billy</strong> will take the lead in discussing and creating consistent practice menus aligned with monthly goals.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>スーパーバイザー（Aチーム森監督）：</strong>チーム全体の運営方針や目標設定・指導面について、Aチーム森監督にスーパーバイザーとして助言・監修を依頼する。</span>
+          <span class="en"><strong>Supervisor (A-Team Manager Mori):</strong> A-Team Manager Mori will be asked to serve as Supervisor to offer advice and oversight on overall team management, goal-setting, and coaching.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>練習の見える化と振り返り：</strong>練習開始時に1日のメニューと大まかな時間帯を共有して目的意識を持たせ、終了後にコーチ陣で振り返りを行う。</span>
+          <span class="en"><strong>Practice Visibility &amp; Post-Practice Review:</strong> Share the day's menu and rough schedule at the start of practice to give players clear focus, followed by a post-practice review among the coaching staff.</span>
+        </li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <span class="ja">業務カテゴリ</span>
+                <span class="en">Category</span>
+              </th>
+              <th>
+                <span class="ja">具体的なタスク</span>
+                <span class="en">Specific Task</span>
+              </th>
+              <th class="center">
+                <span class="ja">監督</span>
+                <span class="en">Manager<br>(Kantoku)</span>
+              </th>
+              <th class="center">
+                <span class="ja">ヘッドコーチ<br>(※固定なし)</span>
+                <span class="en">Head Coach<br>(*Non-Fixed)</span>
+              </th>
+              <th class="center">
+                <span class="ja">コーチ陣</span>
+                <span class="en">Coaching<br>Staff</span>
+              </th>
+              <th class="center">
+                <span class="ja">保護者<br>代表</span>
+                <span class="en">Parent<br>Rep</span>
+              </th>
+              <th class="center">
+                <span class="ja">SV<br>(森監督)</span>
+                <span class="en">Supervisor<br>(Mgr. Mori)</span>
+              </th>
+              <th>
+                <span class="ja">分担の狙い・運用イメージ</span>
+                <span class="en">Purpose &amp; Operational Image</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ja"><strong>目標・計画管理</strong><br>（追加役割）</span>
+                <span class="en"><strong>Goal &amp; Plan Mgmt</strong><br>(Added Role)</span>
+              </td>
+              <td>
+                <span class="ja">チーム年間目標の決定／月間目標・年間スケジュールの策定とPDCA運用</span>
+                <span class="en">Set annual team goal; create &amp; run PDCA for monthly goals &amp; annual schedule</span>
+              </td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td>
+                <span class="ja">年間目標は監督・ヘッドCで合意し、月間目標・年間スケジュールの立案および都度のPDCAは適性のあるコーチ陣が主導する。</span>
+                <span class="en">Manager &amp; Head Coach agree on the annual goal; qualified coaches lead monthly goal-setting, annual scheduling, and ongoing PDCA.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">練習計画</span>
+                <span class="en">Practice Planning</span>
+              </td>
+              <td>
+                <span class="ja">練習メニュー作成</span>
+                <span class="en">Create practice menus</span>
+              </td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td>
+                <span class="ja">月間目標を踏まえ、野口C・中谷C・星野C・ビリーCを中心に協議・作成。監督へは事前共有。</span>
+                <span class="en">Planned by Coaches Noguchi, Nakatani, Hoshino, and Billy based on monthly goals; shared with Manager in advance.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">練習運営</span>
+                <span class="en">Practice Ops</span>
+              </td>
+              <td>
+                <span class="ja">当日の練習進行・コーチ指示</span>
+                <span class="en">Run day-of practice &amp; direct coaches</span>
+              </td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">開始時の目的・時間割提示と全体進行を担当コーチが担う。</span>
+                <span class="en">Designated lead coach presents goals/schedule at the start and manages overall practice flow.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">振り返り</span>
+                <span class="en">Review</span>
+              </td>
+              <td>
+                <span class="ja">練習後のコーチミーティング</span>
+                <span class="en">Post-practice coaches' meeting</span>
+              </td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td>
+                <span class="ja">月間目標の進捗確認・課題抽出を行い、次週メニューへ反映（PDCA）。</span>
+                <span class="en">Review progress toward monthly goals, identify issues, and feed adjustments into next week's menu (PDCA).</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">試合采配</span>
+                <span class="en">Game Strategy</span>
+              </td>
+              <td>
+                <span class="ja">試合オーダー決定</span>
+                <span class="en">Decide game lineup &amp; batting order</span>
+              </td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">練習での仕上がりや適性を踏まえコーチ陣で原案作成、監督と最終確認。</span>
+                <span class="en">Coaches draft lineup based on practice performance and aptitude; finalized with the Manager.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">試合運営</span>
+                <span class="en">Game Ops</span>
+              </td>
+              <td>
+                <span class="ja">ベンチ対応</span>
+                <span class="en">Bench management</span>
+              </td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">全体統括・コーチャー等とベンチ内の戦術・具体的指示で役割分担。</span>
+                <span class="en">Divide roles between overall supervision/base coaching and tactical/specific bench instructions.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">試合運営</span>
+                <span class="en">Game Ops</span>
+              </td>
+              <td>
+                <span class="ja">審判対応（コーチへの割当）</span>
+                <span class="en">Umpire coordination (coach assignments)</span>
+              </td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">審判対応・運営担当コーチを決め、事前の割り振りを一任。</span>
+                <span class="en">Assign a coach in charge of umpire scheduling and delegate advance assignments.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">対外調整</span>
+                <span class="en">External Coord.</span>
+              </td>
+              <td>
+                <span class="ja">他チームとの試合調整</span>
+                <span class="en">Schedule games with other teams</span>
+              </td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td>
+                <span class="ja">対外窓口は監督、日程や相手レベル感（A/B合同等）は年間スケジュールを踏まえコーチ陣と相談。</span>
+                <span class="en">Manager acts as external contact; consults coaches on dates and opponent level (A/B joint, etc.) per annual schedule.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">チーム連携</span>
+                <span class="en">Team Coord.</span>
+              </td>
+              <td>
+                <span class="ja">他学年監督（A:6年・B:5年）との連携</span>
+                <span class="en">Coordinate with other grade managers (A: 6th, B: 5th)</span>
+              </td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td>
+                <span class="ja">組織窓口は監督。合同練習や帯同の現場調整はコーチ陣・森監督とも連携。</span>
+                <span class="en">Manager serves as official contact; coaches and Supervisor Mori coordinate on-field joint practices/call-ups.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">連絡・事務</span>
+                <span class="en">Comms &amp; Admin</span>
+              </td>
+              <td>
+                <span class="ja">BANDでの週末予定通知・投票</span>
+                <span class="en">Weekend schedules &amp; polls on BAND</span>
+              </td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">予定・配車・撮影投票の作成・配信を移管し、レスポンスを改善。</span>
+                <span class="en">Transfer creation/posting of schedules, carpools, and photo polls to improve response speed.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">渉外・広報</span>
+                <span class="en">Outreach &amp; PR</span>
+              </td>
+              <td>
+                <span class="ja">新規入部希望者への対応</span>
+                <span class="en">Handle prospective new players</span>
+              </td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-sub">○</span></td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">入部・体験窓口は監督、当日の保護者案内・フォローは保護者代表。</span>
+                <span class="en">Manager handles initial inquiry/trial window; Parent Rep guides and follows up with parents on the day.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja">イベント</span>
+                <span class="en">Events</span>
+              </td>
+              <td>
+                <span class="ja">関連イベント調整（祭り・体験会）</span>
+                <span class="en">Coordinate team events (festivals, trial days)</span>
+              </td>
+              <td class="center"><span class="badge-check">△</span></td>
+              <td class="center">－</td>
+              <td class="center">－</td>
+              <td class="center"><span class="badge-main">◎</span></td>
+              <td class="center">－</td>
+              <td>
+                <span class="ja">保護者代表主導で調整し、必要に応じて監督・コーチ陣へ協力を依頼。</span>
+                <span class="en">Led by Parent Rep, requesting support from Manager and coaches as needed.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12.5px; color: var(--muted); margin: 0;">
+        <span class="ja">※凡例：<strong>◎</strong> 主担当 ／ <strong>○</strong> 協力・共同 ／ <strong>△</strong> 確認・相談・助言 ／ <strong>－</strong> 担当外</span>
+        <span class="en">*Legend: <strong>◎</strong> Primary Lead / <strong>○</strong> Support &amp; Collaborate / <strong>△</strong> Review, Consult &amp; Advise / <strong>－</strong> Not Assigned</span>
+      </p>
+
+      <div class="warn-box">
+        <span class="ja">
+          <strong>話し合いの進め方と懸念事項（監督が聞き入れないリスクへの備え）：</strong><br>
+          監督の息子も選手として在籍しているため、対立や排除ではなく「業務過多による負担軽減とチーム力向上のための適材適所」を主眼に提案する。ただし、<strong>現監督がこの分業案や目標・PDCA体制を受け入れない（聞き入れない）可能性も十分にある</strong>ため、話し合いが不調に終わった場合の対応方針（スーパーバイザーである森監督からの働きかけや、保護者・コーチ陣での次の判断基準）もあらかじめ念頭に置いておく。
+        </span>
+        <span class="en">
+          <strong>Approach to the Discussion &amp; Risk Preparation (If the Manager Refuses):</strong><br>
+          Because the Manager's son is on the team, the proposal should be framed around "relieving his workload overload and placing the right people in the right roles to strengthen the team," rather than confrontation or exclusion. However, <strong>there is a real possibility that the current Manager may not accept or listen to this role-sharing and PDCA structure</strong>. We should keep a contingency plan in mind—such as seeking intervention from Supervisor Mori or aligning on next steps among parents and coaches—in case the meeting does not reach an agreement.
+        </span>
+      </div>
+    </section>
+
+    <!-- 3. 練習スケジュールWebツール運用ルール / Practice Schedule Web Tool Rules -->
+    <section class="card">
+      <h2>
+        <span class="ja">3. 練習スケジュールWebツール 運用ルール案</span>
+        <span class="en">3. Practice Schedule Web Tool — Operational Rules</span>
+      </h2>
+      <p>
+        <span class="ja">作成済みのスケジュールツール（<a href="https://mamegao.github.io/yankees/" target="_blank" rel="noopener noreferrer">https://mamegao.github.io/yankees/</a>）を活用し、月間目標と連動した目的意識の共有と進行の効率化を図る。</span>
+        <span class="en">Utilize the existing schedule web tool (<a href="https://mamegao.github.io/yankees/" target="_blank" rel="noopener noreferrer">https://mamegao.github.io/yankees/</a>) to share clear objectives aligned with monthly goals and streamline practice execution.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <span class="ja">タイミング</span>
+                <span class="en">Timing</span>
+              </th>
+              <th>
+                <span class="ja">主な担当</span>
+                <span class="en">Primary Owner</span>
+              </th>
+              <th>
+                <span class="ja">運用アクション</span>
+                <span class="en">Operational Action</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ja"><strong>練習2〜3日前</strong><br>（木・金曜）</span>
+                <span class="en"><strong>2–3 Days Before Practice</strong><br>(Thu / Fri)</span>
+              </td>
+              <td>
+                <span class="ja">メニュー協議担当コーチ<br>（＋入力補助担当）</span>
+                <span class="en">Menu Planning Coaches<br>(+ Data Entry Support)</span>
+              </td>
+              <td>
+                <span class="ja">月間目標を踏まえ、野口C・中谷C・星野C・ビリーCを中心に決めた今週末のメニュー・時間割をツールへ反映・確定する。</span>
+                <span class="en">Finalize and input the weekend's menu and timetable decided by Coaches Noguchi, Nakatani, Hoshino, and Billy based on monthly goals.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja"><strong>練習前日</strong><br>（金曜夜）</span>
+                <span class="en"><strong>Day Before Practice</strong><br>(Friday Night)</span>
+              </td>
+              <td>
+                <span class="ja">担当コーチ または<br>保護者代表</span>
+                <span class="en">Designated Coach or<br>Parent Rep</span>
+              </td>
+              <td>
+                <span class="ja">BANDの週末連絡とあわせてURLを共有し、当日の流れを事前周知する。</span>
+                <span class="en">Share the tool URL alongside the weekend announcement on BAND so everyone knows the flow in advance.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja"><strong>練習開始時</strong><br>（当日朝）</span>
+                <span class="en"><strong>Start of Practice</strong><br>(Morning)</span>
+              </td>
+              <td>
+                <span class="ja">進行担当コーチ</span>
+                <span class="en">Lead Coach for the Day</span>
+              </td>
+              <td>
+                <span class="ja">1〜2分で「今日の目的（月間目標とのつながり）」と「大まかな時間割」を選手へ提示し、意識を合わせる。</span>
+                <span class="en">Spend 1–2 minutes presenting "today's objective (connection to monthly goals)" and the rough schedule to align the players.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja"><strong>練習中</strong><br>（随時）</span>
+                <span class="en"><strong>During Practice</strong><br>(As Needed)</span>
+              </td>
+              <td>
+                <span class="ja">各コーチ</span>
+                <span class="en">All Coaches</span>
+              </td>
+              <td>
+                <span class="ja">各自の端末で次のメニュー・時間配分・担当箇所を確認し、指示待ちを減らす。</span>
+                <span class="en">Check the next drill, time allocation, and assigned stations on personal devices to minimize idle waiting.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ja"><strong>練習終了後</strong><br>（振り返り・PDCA）</span>
+                <span class="en"><strong>After Practice</strong><br>(Review / PDCA)</span>
+              </td>
+              <td>
+                <span class="ja">全コーチ</span>
+                <span class="en">All Coaches</span>
+              </td>
+              <td>
+                <span class="ja">時間配分や進行の課題、月間目標に対する達成度を振り返り、次週のメニュー作成に反映する。</span>
+                <span class="en">Review pacing, operational issues, and progress toward monthly goals, and apply findings to next week's menu.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li>
+          <span class="ja"><strong>入力負担の分散：</strong>協議したメニュー案・メモを共有し、ツール作成者や事務担当が入力する形にすると更新が滞りにくい。</span>
+          <span class="en"><strong>Distribute Data Entry Workload:</strong> Having the coaches share menu drafts/notes while the tool creator or an admin enters them keeps updates running smoothly.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>ホーム画面追加：</strong>コーチ陣のスマホにショートカットを置き、すぐ開ける状態にする。</span>
+          <span class="en"><strong>Add to Home Screen:</strong> Have all coaches save a shortcut on their smartphones for instant access on the field.</span>
+        </li>
+        <li>
+          <span class="ja"><strong>優先順位の目印として活用：</strong>時間厳守に縛られすぎず、「押した際に削る／短縮するメニュー」の判断軸として使う。</span>
+          <span class="en"><strong>Use as a Priority Guide:</strong> Rather than strictly watching the clock, use the schedule as a guide for deciding which drills to cut or shorten if practice runs behind.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. チーム編成（ヤンキース単独 vs ツインズ合同） / Team Structure -->
+    <section class="card">
+      <h2>
+        <span class="ja">4. チーム編成の方向性（ヤンキース単独 vs ツインズ合同）</span>
+        <span class="en">4. Team Formation Direction (Yankees Standalone vs. Twins Joint Team)</span>
+      </h2>
+      <p>
+        <span class="ja">現在合同で活動しているツインズについては、所属選手2名が来季Aチーム（6年）に帯同し、Aチーム主体で練習する可能性が高い。</span>
+        <span class="en">Regarding the Twins (with whom we currently operate a joint team), their two players are highly likely to join the A Team (6th grade) next season and practice primarily with the A Team.</span>
+      </p>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <h4>
+            <span class="ja">案①：ヤンキース単独チーム化</span>
+            <span class="en">Option 1: Return to Yankees Standalone Team</span>
+          </h4>
+          <ul>
+            <li>
+              <span class="ja">ヤンキース単独体制に戻し、都大会出場を目指す。</span>
+              <span class="en">Revert to an independent Yankees roster and aim to qualify for the Tokyo Metropolitan Tournament.</span>
+            </li>
+            <li>
+              <span class="ja">ツインズの選手2名については、6年生になるタイミングでヤンキースへ吸収・合流する選択肢も検討可能。</span>
+              <span class="en">When the two Twins players reach 6th grade, absorbing/merging them into the Yankees can also be considered.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h4>
+            <span class="ja">案②：ツインズとの合同継続（折衷案含む）</span>
+            <span class="en">Option 2: Continue Joint Team with Twins (Including Hybrid Option)</span>
+          </h4>
+          <ul>
+            <li>
+              <span class="ja">ツインズコーチ陣の優れた指導経験を活かせるメリットがある。</span>
+              <span class="en">Allows us to benefit from the strong coaching experience of the Twins coaching staff.</span>
+            </li>
+            <li>
+              <span class="ja">ツインズA（6年）と合同B（5年）の練習では、高いレベルについていけないメンバーが出る懸念がある。</span>
+              <span class="en">However, practicing together with Twins A (6th grade) and Joint B (5th grade) raises concerns that some members may struggle to keep up with the higher level.</span>
+            </li>
+            <li>
+              <span class="ja"><strong>折衷案：</strong>通常はヤンキースBで活動し、月数回のみツインズAとの「アドバンス練習」を設ける形も考えられる。</span>
+              <span class="en"><strong>Hybrid Option:</strong> Operate primarily as Yankees B during regular practices, while holding "advance practice sessions" with Twins A a few times a month.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function toggleLanguage() {
+      const body = document.body;
+      const isJa = body.classList.contains('lang-ja');
+      if (isJa) {
+        body.classList.remove('lang-ja');
+        body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
+        document.title = '4th Grade Team (C Team) Future Management Structure & Operational Plan';
+      } else {
+        body.classList.remove('lang-en');
+        body.classList.add('lang-ja');
+        document.documentElement.lang = 'ja';
+        document.title = '4年生チーム（Cチーム）今後の運営体制・運用整理資料';
+      }
+    }
+  </script>
+</body>
+</html>
